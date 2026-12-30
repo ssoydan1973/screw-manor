@@ -9,15 +9,25 @@
   h1 { font-size: 21px; margin: 0 0 4px; } h2 { font-size: 17px; margin: 18px 0 4px; }
   .muted { color: #666; font-size: 13px; } hr { margin: 28px 0; border: 0; border-top: 1px solid #ddd; }
   a { color: #0b63c5; }
+  .one section:not(.on), .one hr { display: none; }
 </style>
+<script>
+  // oyundan #tr ya da #en ile açılınca yalnızca o dil görünür; adres düz açılırsa iki dil birden
+  document.addEventListener('DOMContentLoaded', () => {
+    const s = document.getElementById(location.hash.slice(1));
+    if (s) { document.body.classList.add('one'); s.classList.add('on'); document.documentElement.lang = s.id; document.title = s.querySelector('h1').textContent; }
+  });
+</script>
 </head>
 <body>
 <section id="tr">
 <h1>Screw Manor – Gizlilik Politikası</h1>
-<p class="muted">Son güncelleme: 22 Ekim 2026</p>
-<p>Screw Manor (“oyun”) hesap açmanızı istemez; adınız, e-postanız, telefon numaranız veya konumunuz gibi kişisel bilgileri toplamaz.</p>
+<p class="muted">Son güncelleme: 30 Aralık 2026</p>
+<p>Screw Manor (“oyun”) hesap açmanızı istemez; adınız, e-postanız, telefon numaranız veya kesin konumunuz gibi bilgileri istemez.</p>
 <h2>Cihazınızda saklananlar</h2>
-<p>Seviye ilerlemesi, altın, yıldız ve ayarlar yalnızca cihazınızda saklanır, bize gönderilmez. Uygulamayı silerseniz bu bilgiler de silinir.</p>
+<p>Seviye ilerlemesi, altın, yıldız ve ayarlar cihazınızda saklanır. Uygulamayı silerseniz bu bilgiler cihazınızdan silinir.</p>
+<h2>Oyun istatistikleri</h2>
+<p>Oyunu iyileştirmek için Google Analytics for Firebase kullanırız. Bir seviyenin başlatılması, kazanılması, kaybedilmesi veya bırakılması ve bir reklamın izlenmesi gibi olaylar; seviye numarası, uygulama sürümü, cihaz türü, yaklaşık konum (ülke, bölge) ve rastgele üretilmiş bir uygulama kimliğiyle birlikte Google’a gönderilir. Adınızı veya e-postanızı içermez, reklam kimliğinizle eşleştirilmez. Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre’de uygulama kimliği cihazda saklanmaz; yalnızca kimliksiz ölçüm sinyalleri gönderilebilir.</p>
 <h2>Reklamlar</h2>
 <p>Oyun ücretsizdir ve Google AdMob reklamları gösterir. AdMob; reklam kimliği (Advertising ID), IP adresi, cihaz ve uygulama etkileşim bilgileri gibi verileri reklam göstermek, ölçmek ve kişiselleştirmek amacıyla toplayabilir. Ayrıntılar: <a href="https://policies.google.com/technologies/partner-sites">Google’ın verileri nasıl kullandığı</a> ve <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>.</p>
 <p>Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre’deki kullanıcılardan kişiselleştirilmiş reklamlar için onay istenir. Onayınızı oyundaki <b>Ayarlar → Reklam gizlilik seçenekleri</b> bölümünden değiştirebilirsiniz. Reklam kimliğinizi cihazınızın ayarlarından sıfırlayabilir veya silebilirsiniz.</p>
@@ -31,10 +41,12 @@
 <hr>
 <section id="en">
 <h1>Screw Manor – Privacy Policy</h1>
-<p class="muted">Last updated: October 22, 2026</p>
-<p>Screw Manor (“the game”) does not require an account and does not collect personal information such as your name, email address, phone number or location.</p>
+<p class="muted">Last updated: December 30, 2026</p>
+<p>Screw Manor (“the game”) does not require an account and does not ask for information such as your name, email address, phone number or precise location.</p>
 <h2>Data stored on your device</h2>
-<p>Level progress, coins, stars and settings are stored only on your device and are never sent to us. Uninstalling the app deletes this data.</p>
+<p>Level progress, coins, stars and settings are stored on your device. Uninstalling the app deletes this data from your device.</p>
+<h2>Game statistics</h2>
+<p>We use Google Analytics for Firebase to improve the game. Events such as starting, winning, losing or leaving a level and watching an ad are sent to Google together with the level number, app version, device type, approximate location (country, region) and a randomly generated app identifier. They do not include your name or email address and are not linked to your advertising ID. In the European Economic Area, the United Kingdom and Switzerland the app identifier is not stored on your device; only measurement signals without an identifier may be sent.</p>
 <h2>Advertising</h2>
 <p>The game is free and shows ads from Google AdMob. AdMob may collect data such as the advertising ID, IP address, device information and app interactions to serve, measure and personalize ads. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses data</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
 <p>Users in the European Economic Area, the United Kingdom and Switzerland are asked for consent to personalized ads. You can change your choice at any time in <b>Settings → Ad privacy options</b>. You can reset or delete your advertising ID in your device settings.</p>
